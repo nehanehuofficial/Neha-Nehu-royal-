@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neha Nehu – Official Telegram Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:          #060b18;
+    --bg2:         #0a1020;
+    --royal:       #1a56db;
+    --electric:    #3b82f6;
+    --tg-blue:     #29b6f6;
+    --glow:        rgba(27,86,219,.45);
+    --glow2:       rgba(59,130,246,.25);
+    --border:      rgba(59,130,246,.28);
+    --text:        #f0f4ff;
+    --muted:       #8ca0c8;
+    --card:        rgba(10,20,50,.72);
+    --radius:      14px;
+    --radius-pill: 999px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Telegram SVG logo ── */
+  .tg-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .tg-logo svg { display: block; }
+
+  /* ── Announcement bar ── */
+  #announce {
+    background: linear-gradient(90deg, var(--royal) 0%, #1e6ef5 100%);
+    text-align: center;
+    padding: 10px 16px;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  #announce:hover { opacity: .9; }
+
+  /* ── Nav ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6,11,24,.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    gap: 12px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg, var(--royal) 0%, var(--electric) 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: .82rem;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 0 18px var(--glow);
+    transition: box-shadow .2s, transform .15s;
+  }
+  .nav-btn:hover { box-shadow: 0 0 32px var(--glow); transform: translateY(-1px); }
+
+  /* ── Hero ── */
+  #hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 80px;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 10%, rgba(27,86,219,.35) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(41,182,246,.12) 0%, transparent 60%),
+      var(--bg);
+    position: relative;
+  }
+
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    background: rgba(27,86,219,.18);
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: var(--electric);
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 8vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  h1 .accent { color: var(--electric); }
+
+  .hero-sub {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: clamp(.9rem, 3vw, 1.05rem);
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--royal) 0%, var(--electric) 100%);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 15px 32px;
+    border-radius: var(--radius-pill);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 0 32px var(--glow), 0 0 60px rgba(27,86,219,.2);
+    transition: box-shadow .25s, transform .2s;
+  }
+  .btn-primary:hover { box-shadow: 0 0 48px var(--glow), 0 0 80px rgba(27,86,219,.25); transform: translateY(-2px); }
+
+  /* ── Why Join ── */
+  #why {
+    padding: 80px 24px;
+    text-align: center;
+  }
+  .section-title {
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: .95rem;
+    margin-bottom: 48px;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 0 24px rgba(27,86,219,.1), inset 0 1px 0 rgba(255,255,255,.04);
+    transition: box-shadow .25s, transform .2s;
+  }
+  .card:hover { box-shadow: 0 0 40px rgba(27,86,219,.22); transform: translateY(-3px); }
+  .card-icon { font-size: 2rem; margin-bottom: 14px; }
+  .card-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+  .card-desc { color: var(--muted); font-size: .84rem; line-height: 1.55; }
+
+  /* ── CTA ── */
+  #cta {
+    padding: 80px 24px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 50%, rgba(27,86,219,.22) 0%, transparent 70%),
+      var(--bg2);
+  }
+  #cta .section-title { margin-bottom: 14px; }
+  #cta p { color: var(--muted); max-width: 460px; margin: 0 auto 36px; font-size: .95rem; line-height: 1.65; }
+
+  /* ── Reviews ── */
+  #reviews {
+    padding: 80px 24px;
+    text-align: center;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: left;
+    box-shadow: 0 0 20px rgba(27,86,219,.09);
+  }
+  .stars { color: #fbbf24; font-size: 1rem; margin-bottom: 12px; }
+  .review-text { color: #c8d4ee; font-size: .88rem; line-height: 1.6; margin-bottom: 16px; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--royal), var(--tg-blue));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem; color: #fff;
+    flex-shrink: 0;
+  }
+  .reviewer-name { font-weight: 600; font-size: .88rem; }
+  .reviewer-tag { color: var(--muted); font-size: .76rem; }
+
+  /* ── Disclaimer ── */
+  #disclaimer {
+    padding: 60px 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  #disclaimer h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 20px; }
+  .disc-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: .88rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+
+  /* ── Profile card ── */
+  #profile {
+    padding: 80px 24px;
+    text-align: center;
+  }
+  .profile-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 44px 48px;
+    box-shadow: 0 0 48px rgba(27,86,219,.2), inset 0 1px 0 rgba(255,255,255,.04);
+    max-width: 340px;
+    width: 100%;
+  }
+  .profile-label {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    color: var(--electric);
+    text-transform: uppercase;
+  }
+  .profile-username {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--electric);
+    text-decoration: none;
+    font-size: .88rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .footer-link:hover { text-decoration: underline; }
+  footer p { color: var(--muted); font-size: .78rem; }
+
+  /* ── Floating button ── */
+  #fab {
+    position: fixed;
+    bottom: 28px;
+    right: 20px;
+    z-index: 200;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a56db, #29b6f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow:
+      0 0 0 6px rgba(27,86,219,.18),
+      0 0 0 12px rgba(27,86,219,.09),
+      0 0 0 20px rgba(27,86,219,.04),
+      0 6px 24px rgba(27,86,219,.5);
+    transition: box-shadow .3s, transform .2s;
+  }
+  #fab:hover {
+    transform: scale(1.08);
+    box-shadow:
+      0 0 0 8px rgba(27,86,219,.22),
+      0 0 0 16px rgba(27,86,219,.12),
+      0 0 0 26px rgba(27,86,219,.05),
+      0 8px 32px rgba(27,86,219,.6);
+  }
+
+  /* ── Responsive tweaks ── */
+  @media (max-width: 480px) {
+    .profile-card { padding: 36px 28px; }
+    .btn-primary { font-size: .92rem; padding: 13px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Announcement bar -->
+<div id="announce" onclick="window.open('https://t.me/Neha_nehu09','_blank')" role="button" tabindex="0" aria-label="Join Neha Nehu's Official Telegram Channel">
+  ✨ Join Neha Nehu's Official Telegram Channel →
+</div>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-brand" href="#">
+    <!-- Telegram logo -->
+    <span class="tg-logo">
+      <svg width="30" height="30" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="30" fill="#29b6f6"/>
+        <path d="M12 29.5l8.6 3.2 3.3 10.4c.2.6 1 .8 1.5.4l4.6-3.8a1 1 0 011.2 0l8.3 6c.6.4 1.4.1 1.6-.6L49 17.4c.2-.8-.6-1.5-1.3-1.2L12 28.2c-.8.3-.8 1.3 0 1.3z" fill="white"/>
+        <path d="M23.6 32.3l-.8 7.9c-.1.5.6.8.9.4l4-3.8-4.1-4.5z" fill="#b0cfe8"/>
+      </svg>
+    </span>
+    Neha Nehu
+  </a>
+  <a class="nav-btn" href="https://t.me/Neha_nehu09" target="_blank" rel="noopener">
+    🔥 Join Telegram
+  </a>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="pill-badge">
+    <span class="tg-logo">
+      <svg width="16" height="16" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="30" fill="#29b6f6"/>
+        <path d="M12 29.5l8.6 3.2 3.3 10.4c.2.6 1 .8 1.5.4l4.6-3.8a1 1 0 011.2 0l8.3 6c.6.4 1.4.1 1.6-.6L49 17.4c.2-.8-.6-1.5-1.3-1.2L12 28.2c-.8.3-.8 1.3 0 1.3z" fill="white"/>
+        <path d="M23.6 32.3l-.8 7.9c-.1.5.6.8.9.4l4-3.8-4.1-4.5z" fill="#b0cfe8"/>
+      </svg>
+    </span>
+    Official Page
+  </div>
+
+  <h1>Welcome To<br><span class="accent">Neha Nehu</span><br>Official Page</h1>
+
+  <p class="hero-sub">Join our official Telegram channel to receive the latest updates, exclusive content, special offers, and important announcements.</p>
+
+  <a class="btn-primary" href="https://t.me/Neha_nehu09" target="_blank" rel="noopener">
+    <span class="tg-logo">
+      <svg width="24" height="24" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="30" fill="rgba(255,255,255,0.2)"/>
+        <path d="M12 29.5l8.6 3.2 3.3 10.4c.2.6 1 .8 1.5.4l4.6-3.8a1 1 0 011.2 0l8.3 6c.6.4 1.4.1 1.6-.6L49 17.4c.2-.8-.6-1.5-1.3-1.2L12 28.2c-.8.3-.8 1.3 0 1.3z" fill="white"/>
+        <path d="M23.6 32.3l-.8 7.9c-.1.5.6.8.9.4l4-3.8-4.1-4.5z" fill="rgba(255,255,255,0.6)"/>
+      </svg>
+    </span>
+    Join Official Telegram
+  </a>
+</section>
+
+<!-- Why Join -->
+<section id="why">
+  <h2 class="section-title">Why Join <span style="color:var(--electric)">Neha Nehu?</span></h2>
+  <p class="section-sub">Everything you need in one premium channel</p>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Instant Access</div>
+      <div class="card-desc">Get updates the moment they drop — no delays, no algorithms filtering your feed.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <div class="card-title">Secure Communication</div>
+      <div class="card-desc">Telegram's end-to-end security keeps your data private and safe at all times.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💬</div>
+      <div class="card-title">Fast Support</div>
+      <div class="card-desc">Direct access to announcements and community support, all in one place.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <div class="card-title">Mobile Friendly</div>
+      <div class="card-desc">Perfectly optimised for every device — stay connected from wherever you are.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2 class="section-title">Join Our Official<br>Telegram Channel</h2>
+  <p>Don't miss the latest updates and exclusive content. Join our official Telegram channel today!</p>
+  <a class="btn-primary" href="https://t.me/Neha_nehu09" target="_blank" rel="noopener">
+    <span class="tg-logo">
+      <svg width="24" height="24" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="30" fill="rgba(255,255,255,0.2)"/>
+        <path d="M12 29.5l8.6 3.2 3.3 10.4c.2.6 1 .8 1.5.4l4.6-3.8a1 1 0 011.2 0l8.3 6c.6.4 1.4.1 1.6-.6L49 17.4c.2-.8-.6-1.5-1.3-1.2L12 28.2c-.8.3-.8 1.3 0 1.3z" fill="white"/>
+        <path d="M23.6 32.3l-.8 7.9c-.1.5.6.8.9.4l4-3.8-4.1-4.5z" fill="rgba(255,255,255,0.6)"/>
+      </svg>
+    </span>
+    CLICK HERE TO JOIN TELEGRAM
+  </a>
+</section>
+
+<!-- Reviews -->
+<section id="reviews">
+  <h2 class="section-title">What Members Say</h2>
+  <p class="section-sub" style="margin-bottom:40px">Trusted by thousands of followers</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The updates are always on time and the content is so exclusive. Totally worth joining!"</p>
+      <div class="reviewer">
+        <div class="avatar">P</div>
+        <div>
+          <div class="reviewer-name">Priya S.</div>
+          <div class="reviewer-tag">Member since 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Best channel I've joined. Everything is super organised and notifications are instant."</p>
+      <div class="reviewer">
+        <div class="avatar">R</div>
+        <div>
+          <div class="reviewer-name">Rahul M.</div>
+          <div class="reviewer-tag">Member since 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Love the exclusive offers! This is the only place to get real, verified content from Neha."</p>
+      <div class="reviewer">
+        <div class="avatar">A</div>
+        <div>
+          <div class="reviewer-name">Ankita D.</div>
+          <div class="reviewer-tag">Member since 2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Incredibly responsive team. The support is fast and the content quality is top notch."</p>
+      <div class="reviewer">
+        <div class="avatar">V</div>
+        <div>
+          <div class="reviewer-name">Vishal K.</div>
+          <div class="reviewer-tag">Member since 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Disclaimer -->
+<section id="disclaimer">
+  <h2>⚠️ Disclaimer</h2>
+  <div class="disc-item">👉 For the latest updates and exclusive content, join our official Telegram channel using the link provided.</div>
+  <div class="disc-item">👉 This page is created to direct visitors to the official Telegram channel. Be careful of unofficial or impersonation accounts.</div>
+  <div class="disc-item">👉 Please follow Telegram community guidelines and use the platform responsibly.</div>
+</section>
+
+<!-- Profile card -->
+<section id="profile">
+  <div class="profile-card">
+    <span class="tg-logo">
+      <svg width="80" height="80" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="30" fill="#29b6f6"/>
+        <path d="M12 29.5l8.6 3.2 3.3 10.4c.2.6 1 .8 1.5.4l4.6-3.8a1 1 0 011.2 0l8.3 6c.6.4 1.4.1 1.6-.6L49 17.4c.2-.8-.6-1.5-1.3-1.2L12 28.2c-.8.3-.8 1.3 0 1.3z" fill="white"/>
+        <path d="M23.6 32.3l-.8 7.9c-.1.5.6.8.9.4l4-3.8-4.1-4.5z" fill="#b0cfe8"/>
+      </svg>
+    </span>
+    <div class="profile-label">Telegram</div>
+    <div class="profile-username">@Neha_nehu09</div>
+    <a class="btn-primary" href="https://t.me/Neha_nehu09" target="_blank" rel="noopener" style="font-size:.9rem;padding:12px 24px;">
+      <span class="tg-logo">
+        <svg width="20" height="20" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="30" fill="rgba(255,255,255,0.2)"/>
+          <path d="M12 29.5l8.6 3.2 3.3 10.4c.2.6 1 .8 1.5.4l4.6-3.8a1 1 0 011.2 0l8.3 6c.6.4 1.4.1 1.6-.6L49 17.4c.2-.8-.6-1.5-1.3-1.2L12 28.2c-.8.3-.8 1.3 0 1.3z" fill="white"/>
+          <path d="M23.6 32.3l-.8 7.9c-.1.5.6.8.9.4l4-3.8-4.1-4.5z" fill="rgba(255,255,255,0.6)"/>
+        </svg>
+      </span>
+      Join Official Telegram
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">
+    <span class="tg-logo">
+      <svg width="26" height="26" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="30" fill="#29b6f6"/>
+        <path d="M12 29.5l8.6 3.2 3.3 10.4c.2.6 1 .8 1.5.4l4.6-3.8a1 1 0 011.2 0l8.3 6c.6.4 1.4.1 1.6-.6L49 17.4c.2-.8-.6-1.5-1.3-1.2L12 28.2c-.8.3-.8 1.3 0 1.3z" fill="white"/>
+        <path d="M23.6 32.3l-.8 7.9c-.1.5.6.8.9.4l4-3.8-4.1-4.5z" fill="#b0cfe8"/>
+      </svg>
+    </span>
+    Neha Nehu
+  </div>
+  <a class="footer-link" href="https://t.me/Neha_nehu09" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="30" r="30" fill="#29b6f6"/>
+      <path d="M12 29.5l8.6 3.2 3.3 10.4c.2.6 1 .8 1.5.4l4.6-3.8a1 1 0 011.2 0l8.3 6c.6.4 1.4.1 1.6-.6L49 17.4c.2-.8-.6-1.5-1.3-1.2L12 28.2c-.8.3-.8 1.3 0 1.3z" fill="white"/>
+      <path d="M23.6 32.3l-.8 7.9c-.1.5.6.8.9.4l4-3.8-4.1-4.5z" fill="#b0cfe8"/>
+    </svg>
+    Telegram
+  </a>
+  <p>© 2026 Neha Nehu. All rights reserved.</p>
+</footer>
+
+<!-- Floating button -->
+<a id="fab" href="https://t.me/Neha_nehu09" target="_blank" rel="noopener" aria-label="Join Telegram">
+  <svg width="30" height="30" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 29.5l8.6 3.2 3.3 10.4c.2.6 1 .8 1.5.4l4.6-3.8a1 1 0 011.2 0l8.3 6c.6.4 1.4.1 1.6-.6L49 17.4c.2-.8-.6-1.5-1.3-1.2L12 28.2c-.8.3-.8 1.3 0 1.3z" fill="white"/>
+    <path d="M23.6 32.3l-.8 7.9c-.1.5.6.8.9.4l4-3.8-4.1-4.5z" fill="rgba(255,255,255,0.65)"/>
+  </svg>
+</a>
+
+<script>
+  // keyboard accessibility for announce bar
+  document.getElementById('announce').addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' ') window.open('https://t.me/Neha_nehu09','_blank');
+  });
+</script>
+</body>
+</html>
